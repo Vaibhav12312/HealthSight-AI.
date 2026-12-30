@@ -15,7 +15,7 @@ psycopg[binary]==3.2.3
 # Async Background Processing & Caching
 celery==5.4.0
 redis==5.2.1
-django-celery-beat==2.7.0
+django-celery-beat==2.9.0
 
 # Vector Database (ChromaDB ONLY - FAISS is strictly excluded)
 chromadb==0.5.20

@@ -21,7 +21,7 @@ jobs:
       name: staging
       url: ${{ vars.STAGING_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy to Staging via SSH
         if: ${{ secrets.STAGING_SSH_KEY != '' }}
         env:
@@ -44,7 +44,7 @@ jobs:
       name: production
       url: ${{ vars.PRODUCTION_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy to Production (Requires GitHub Environment Approval)
         if: ${{ secrets.PROD_SSH_KEY != '' }}
         env:

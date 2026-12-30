@@ -22,7 +22,7 @@ chromadb==0.5.20
 
 # AI / ML & Embeddings
 sentence-transformers==3.3.1
-scikit-learn==1.6.0
+scikit-learn==1.10.0
 pydantic==2.10.4
 httpx==0.28.1
 requests==2.32.3

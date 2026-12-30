@@ -1,0 +1,10 @@
+EDUCATIONAL DEMONSTRATION DOCUMENT - NOT VALIDATED CLINICAL GUIDANCE
+Title: Early Clinical Deterioration & Sepsis Triage Awareness (Demo Reference)
+Document Version: 1.0-DEMO
+Category: Emergency Medicine / Triage
+
+Section 1: Vital Sign Red Flags in Acute Triage
+Clinical deterioration screening commonly tracks combined physiological abnormalities including marked tachycardia, tachypnea, hypotension, fever or hypothermia, altered mental status, and reduced peripheral oxygen saturation (SpO2).
+
+Section 2: Structured Escalation Workflow
+When automated triage decision-support tools flag high-acuity vital patterns, immediate bedside clinician reassessment is essential. Algorithmic triage suggestions serve solely as structured prompts and never override clinician-approved triage categorization or institutional protocols.

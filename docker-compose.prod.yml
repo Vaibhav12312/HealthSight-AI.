@@ -1,0 +1,43 @@
+# Production override: use with `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d`
+services:
+  backend:
+    image: ghcr.io/${GITHUB_REPOSITORY:-org/healthsight-ai}/backend:${IMAGE_TAG:-latest}
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.production
+      DEBUG: "False"
+      GUNICORN_WORKERS: 4
+    logging:
+      driver: json-file
+      options:
+        max-size: "25m"
+        max-file: "5"
+
+  celery_worker:
+    image: ghcr.io/${GITHUB_REPOSITORY:-org/healthsight-ai}/backend:${IMAGE_TAG:-latest}
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.production
+      DEBUG: "False"
+    logging:
+      driver: json-file
+      options:
+        max-size: "25m"
+        max-file: "5"
+
+  celery_beat:
+    image: ghcr.io/${GITHUB_REPOSITORY:-org/healthsight-ai}/backend:${IMAGE_TAG:-latest}
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.production
+      DEBUG: "False"
+
+  frontend:
+    image: ghcr.io/${GITHUB_REPOSITORY:-org/healthsight-ai}/frontend:${IMAGE_TAG:-latest}
+
+  nginx:
+    ports:
+      - "80:80"
+      - "443:443"
+    logging:
+      driver: json-file
+      options:
+        max-size: "25m"
+        max-file: "5"

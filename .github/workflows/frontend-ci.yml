@@ -1,0 +1,55 @@
+name: Frontend CI (React + Vite + ESLint + Vitest)
+
+on:
+  push:
+    branches: [main, develop, "feature/**", "bugfix/**", "hotfix/**", "release/**"]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-quality-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run Prettier format check
+        run: npx prettier --check "src/**/*.{js,jsx,css}"
+
+      - name: Run Vitest suite with coverage
+        run: npm run test:coverage
+
+      - name: Build production bundle
+        env:
+          VITE_API_BASE_URL: /api/v1
+        run: npm run build
+
+      - name: Upload frontend build & coverage artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist-and-coverage
+          path: |
+            frontend/dist/
+            frontend/coverage/

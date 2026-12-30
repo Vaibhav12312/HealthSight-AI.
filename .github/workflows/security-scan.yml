@@ -1,0 +1,74 @@
+name: DevSecOps Security & Dependency Scanning
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  python-and-js-security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Bandit SAST report
+        run: |
+          pip install bandit pip-audit
+          bandit -r backend/apps backend/common -f json -o bandit-report.json -ll || true
+
+      - name: Run pip-audit dependency vulnerability scan
+        run: |
+          pip-audit -r backend/requirements.txt -f json -o pip-audit-report.json || true
+
+      - name: Run npm audit on frontend
+        working-directory: frontend
+        run: |
+          npm install --package-lock-only
+          npm audit --audit-level=high --json > ../npm-audit-report.json || true
+
+      - name: Run Trivy filesystem & IaC misconfiguration scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          scanners: "vuln,secret,misconfig"
+          severity: "CRITICAL,HIGH"
+          format: "sarif"
+          output: "trivy-results.sarif"
+          exit-code: "0"
+
+      - name: Upload Security Scan Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: devsecops-security-reports
+          path: |
+            bandit-report.json
+            pip-audit-report.json
+            npm-audit-report.json
+            trivy-results.sarif
+
+  codeql-analysis:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        language: ["python", "javascript-typescript"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+      - uses: github/codeql-action/analyze@v3

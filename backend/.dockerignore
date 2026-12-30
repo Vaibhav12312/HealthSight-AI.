@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+chroma_data/
+media/uploads/
+media/reports/
+staticfiles/
+*.sqlite3
+.env
+logs/

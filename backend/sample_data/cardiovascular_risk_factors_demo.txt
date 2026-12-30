@@ -1,0 +1,10 @@
+EDUCATIONAL DEMONSTRATION DOCUMENT - NOT VALIDATED CLINICAL GUIDANCE
+Title: Multi-Factor Cardiovascular Risk Indicators (Demo Reference)
+Document Version: 1.0-DEMO
+Category: Internal Medicine / Clinical Analytics
+
+Section 1: Modifiable and Non-Modifiable Indicators
+Structured risk awareness models typically review age, smoking history, blood pressure trends, lipid profiles, glycemic control, body mass index, and family history of premature vascular events.
+
+Section 2: Explainability in Clinical Analytics
+Explainable clinical decision-support tools should clearly enumerate each contributing factor, explicitly surface missing fields that introduce uncertainty, and document model limitations rather than presenting opaque scores or unsupported confidence percentages.

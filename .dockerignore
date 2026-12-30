@@ -1,0 +1,11 @@
+.git/
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+frontend/node_modules/
+frontend/dist/
+.env
+*.sqlite3
+*.zip
+backups/

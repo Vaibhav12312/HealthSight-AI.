@@ -1,0 +1,13 @@
+EDUCATIONAL DEMONSTRATION DOCUMENT - NOT VALIDATED CLINICAL GUIDANCE
+Title: Overview of Blood Pressure Monitoring and Hypertension Awareness (Demo Reference)
+Document Version: 1.0-DEMO
+Category: Cardiology / Preventive Medicine
+
+Section 1: Blood Pressure Measurement Fundamentals
+Accurate blood pressure assessment requires resting quietly for at least 5 minutes prior to measurement, using an appropriately sized cuff on a supported arm at heart level. Repeated elevated readings across separate encounters are typically evaluated by qualified clinicians rather than relying on a single isolated measurement.
+
+Section 2: Lifestyle and Monitoring Considerations
+General educational materials highlight sodium moderation, regular aerobic physical activity as cleared by a physician, stress management, weight tracking, and adherence monitoring. Home blood pressure logs assist care teams in distinguishing sustained elevation from situational readings.
+
+Section 3: Escalation Awareness
+Severe blood pressure elevation accompanied by neurological symptoms, chest discomfort, shortness of breath, or visual changes requires immediate in-person emergency clinical evaluation. This platform provides informational summaries only and must never replace licensed medical judgment or prescribing decisions.

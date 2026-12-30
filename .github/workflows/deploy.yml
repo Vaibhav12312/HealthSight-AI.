@@ -1,0 +1,61 @@
+name: Continuous Delivery (Staging -> Manual Approval -> Production)
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Docker image tag or Git SHA to deploy"
+        required: true
+        default: "latest"
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: ${{ vars.STAGING_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Staging via SSH
+        if: ${{ secrets.STAGING_SSH_KEY != '' }}
+        env:
+          IMAGE_TAG: ${{ github.event.inputs.image_tag || github.ref_name }}
+        run: |
+          mkdir -p ~/.ssh
+          printf "%s\n" "${{ secrets.STAGING_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh -o StrictHostKeyChecking=accept-new -i ~/.ssh/id_deploy "${{ secrets.STAGING_USER }}@${{ secrets.STAGING_HOST }}" \
+            "cd /opt/healthsight-ai && IMAGE_TAG=${IMAGE_TAG} ./scripts/deploy.sh staging"
+      - name: Run Staging Smoke Test
+        if: ${{ vars.STAGING_URL != '' }}
+        run: |
+          curl -fsSL "${{ vars.STAGING_URL }}/api/v1/system/health/" | grep -q '"status":"HEALTHY"'
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.PRODUCTION_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Production (Requires GitHub Environment Approval)
+        if: ${{ secrets.PROD_SSH_KEY != '' }}
+        env:
+          IMAGE_TAG: ${{ github.event.inputs.image_tag || github.ref_name }}
+        run: |
+          mkdir -p ~/.ssh
+          printf "%s\n" "${{ secrets.PROD_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh -o StrictHostKeyChecking=accept-new -i ~/.ssh/id_deploy "${{ secrets.PROD_USER }}@${{ secrets.PROD_HOST }}" \
+            "cd /opt/healthsight-ai && IMAGE_TAG=${IMAGE_TAG} ./scripts/deploy.sh production"
+      - name: Verify Production Health Endpoint
+        if: ${{ vars.PRODUCTION_URL != '' }}
+        run: |
+          curl -fsSL "${{ vars.PRODUCTION_URL }}/api/v1/system/health/" | grep -q '"status":"HEALTHY"'

@@ -10,7 +10,7 @@ RUN npm ci || npm install
 COPY . ./
 RUN npm run build
 
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup \
     && mkdir -p /var/cache/nginx /var/log/nginx /tmp/nginx \
     && chown -R appuser:appgroup /var/cache/nginx /var/log/nginx /tmp/nginx /usr/share/nginx/html /etc/nginx/conf.d
